@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignoffSignal Lab</title>
+    <meta
+      name="description"
+      content="SignoffSignal Lab turns scattered signoff requests into one active signoff lane, a parked queue, a delay-risk note, and a forwardable signoff update."
+    />
+    <meta property="og:title" content="SignoffSignal Lab" />
+    <meta
+      property="og:description"
+      content="Compress noisy signoff work into one cleaner lane to reach approval faster."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="pulse pulse-a"></div>
+    <div class="pulse pulse-b"></div>
+    <main class="page">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Signoff control for freelancers and lean teams</p>
+          <h1>SignoffSignal Lab</h1>
+          <p class="hero-text">
+            Turn a messy signoff queue into one active lane, a parked list, a
+            delay-risk summary, and a client-safe message you can send
+            immediately.
+          </p>
+        </div>
+        <div class="hero-side">
+          <p class="mini-label">Useful for</p>
+          <ul>
+            <li>launch signoff rounds</li>
+            <li>client review bottlenecks</li>
+            <li>projects stuck in fragmented approval threads</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="panel input-panel">
+          <div class="section-head">
+            <h2>Input</h2>
+            <p>Describe the asset, the signoff goal, and the current queue.</p>
+          </div>
+
+          <form id="laneForm">
+            <label>
+              Project or asset
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Launch asset signoff round"
+              />
+            </label>
+
+            <label>
+              Signoff goal
+              <input
+                id="goal"
+                name="goal"
+                type="text"
+                placeholder="Reach final signoff without reopening the whole review cycle"
+              />
+            </label>
+
+            <label>
+              Signoff items
+              <textarea
+                id="items"
+                name="items"
+                rows="6"
+                placeholder="Approve hero headline&#10;Confirm CTA wording&#10;Sign off image set&#10;Review footer legal line&#10;Polish internal notes"
+              ></textarea>
+            </label>
+
+            <label>
+              Main constraint
+              <input
+                id="constraint"
+                name="constraint"
+                type="text"
+                placeholder="Only one final client review window remains today"
+              />
+            </label>
+
+            <label>
+              Risk if signoff stays scattered
+              <input
+                id="risk"
+                name="risk"
+                type="text"
+                placeholder="Approval drifts and minor comments slow the launch"
+              />
+            </label>
+
+            <div class="actions">
+              <button type="submit">Build Signoff Lane</button>
+              <button type="button" id="sampleBtn" class="ghost">Load Sample</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <h2>Output</h2>
+            <p>Copy these blocks into email, Slack, Notion, or a project recap.</p>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>Active Signoff Lane</h3>
+                <button data-copy="lane">Copy</button>
+              </div>
+              <pre id="lane"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Parked Items</h3>
+                <button data-copy="parked">Copy</button>
+              </div>
+              <pre id="parked"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Delay Risk</h3>
+                <button data-copy="riskSummary">Copy</button>
+              </div>
+              <pre id="riskSummary"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Signoff Update</h3>
+                <button data-copy="message">Copy</button>
+              </div>
+              <pre id="message"></pre>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="panel footer">
+        <div>
+          <p class="mini-label">Crypto payout wallet</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" class="ghost">Copy Wallet</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
